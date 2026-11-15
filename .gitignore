@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.db
+.env
+.code-review-graph/
+.claude/settings.local.json
+.claude/settings.json.bak
+# machine-specific (absolute paths); regenerate with: code-review-graph install --platform claude-code
+.mcp.json

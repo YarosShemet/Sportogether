@@ -1,0 +1,12 @@
+.git
+.github
+.claude
+.venv
+tests
+**/__pycache__
+**/*.egg-info
+.pytest_cache
+.ruff_cache
+.coverage
+*.db
+.env

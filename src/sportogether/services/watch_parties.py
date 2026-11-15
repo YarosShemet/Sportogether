@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from threading import Lock
 
 from sportogether.domain.errors import NotFoundError, WatchPartyFullError
 from sportogether.domain.geo import GeoPoint, haversine_km
@@ -8,6 +9,9 @@ from sportogether.domain.models import Sport, Venue, WatchParty
 from sportogether.repositories.base import VenueRepository, WatchPartyRepository
 
 Clock = Callable[[], datetime]
+
+# shortcut: guards one process only, switch to SELECT ... FOR UPDATE with Postgres or >1 worker.
+_join_lock = Lock()
 
 
 def utc_now() -> datetime:
@@ -53,9 +57,10 @@ class WatchPartyService:
         return sorted(results, key=lambda r: (r.distance_km, r.party.starts_at))
 
     def join(self, party_id: int, display_name: str) -> WatchParty:
-        party = self._parties.get(party_id)
-        if party is None:
-            raise NotFoundError("Watch party", party_id)
-        if party.is_full:
-            raise WatchPartyFullError(party_id)
-        return self._parties.add_attendee(party_id, display_name)
+        with _join_lock:  # the capacity check and the insert must not interleave
+            party = self._parties.get(party_id)
+            if party is None:
+                raise NotFoundError("Watch party", party_id)
+            if party.is_full:
+                raise WatchPartyFullError(party_id)
+            return self._parties.add_attendee(party_id, display_name)

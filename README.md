@@ -29,8 +29,8 @@ Open http://127.0.0.1:8000/docs.
 
 ```powershell
 .venv\Scripts\python -m pytest              # all, with coverage (fails under 85%)
-.venv\Scripts\python -m pytest -m unit      # fast, no database
-.venv\Scripts\python -m pytest -m integration
+.venv\Scripts\python -m pytest -m unit --no-cov         # fast, no database
+.venv\Scripts\python -m pytest -m integration --no-cov  # a subset can't meet the 85% gate
 ```
 
 ## CI/CD

@@ -12,7 +12,7 @@ htmlcov/
 *.db
 .env
 .code-review-graph/
-.claude/settings.local.json
-.claude/settings.json.bak
+.claude/
+CLAUDE.md
 # machine-specific (absolute paths); regenerate with: code-review-graph install --platform claude-code
 .mcp.json
